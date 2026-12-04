@@ -1,18 +1,25 @@
 import unicodedata
 
-# Standardizing the player names
+
+# Standardize player names
 def clean_name(name):
-    #converting names to lower case
+
+    # Convert to lowercase
     name = name.lower()
 
-    #removing spaces
+    # Remove unnecessary spaces
     name = name.strip()
 
-    #create empty string
+    # Separate letters and accents
+    name = unicodedata.normalize("NFD", name)
+
+    # Create an empty string
     cleaned_name = ""
 
-    #Remove accent marks
+    # Remove accent marks
     for character in name:
+
         if not unicodedata.combining(character):
             cleaned_name = cleaned_name + character
+
     return cleaned_name

@@ -51,3 +51,55 @@ print("\nExamples of unmatched names:")
 
 for name in unmatched_players[:20]:
     print(name)
+
+# Investigate selected players
+search_names = [
+    "Gabriel",
+    "Buendia",
+    "Robertson",
+    "Ekitike",
+    "Carvalho"
+]
+
+# Select relevant performance columns
+performance_columns = [
+    "player",
+    "born",
+    "team"
+]
+
+# Select relevant Transfermarkt columns
+transfermarkt_columns = [
+    "player_id",
+    "name",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "current_club_name",
+    "market_value_in_eur"
+]
+
+# Investigate player information
+for search_name in search_names:
+
+    print("\nSearching for:", search_name)
+
+    print("\nTop 5 Football:")
+
+    for index, row in latest_season.iterrows():
+
+        if pd.notna(row["player"]):
+
+            if clean_name(search_name) in clean_name(row["player"]):
+
+                print(row[performance_columns].to_dict())
+
+    print("\nTransfermarkt:")
+
+    for index, row in players.iterrows():
+
+        if pd.notna(row["name"]):
+
+            if clean_name(search_name) in clean_name(row["name"]):
+
+                print(row[transfermarkt_columns].to_dict())
