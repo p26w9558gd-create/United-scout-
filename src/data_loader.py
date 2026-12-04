@@ -1,28 +1,42 @@
 import pandas as pd
 
-# List of the datasets
-files = [
-    "player_seasons.csv",
-    "player_valuations.csv",
-    "players.csv"
-]
+# Load the two datasets
+performance = pd.read_csv("data/raw/player_seasons.csv")
+players = pd.read_csv("data/raw/players.csv")
 
-# Loading and inspecting the datasets
+# Select the 2025/2026 season
+latest_season = performance[performance["season"] == 2526]
 
-for file in files:
-    print("\nDataset: ", file)
+# Create lists of player names
+performance_names = latest_season["player"].dropna().unique().tolist()
+transfermarkt_names = players["name"].dropna().tolist()
 
-    data = pd.read_csv("data/raw/" + file)
+# Create empty lists
+matched_players = []
+unmatched_players = []
 
-    print("\nFirst five rows: ")
-    print(data.head())
+# Compare player names
+for name in performance_names:
 
-    print("\nNumber of rows and columns: ")
-    print(data.shape)
+    if name in transfermarkt_names:
+        matched_players.append(name)
 
-    print("\nColumn names: ")
-    for column in data.columns:
-        print(column)
+    else:
+        unmatched_players.append(name)
 
-    print("-"*50)
+# Display matching results
+print("\nMatching results:")
+print("Total unique player names:", len(performance_names))
+print("Matched names:", len(matched_players))
+print("Unmatched names:", len(unmatched_players))
 
+# Calculate matching percentage
+matching_percentage = len(matched_players) / len(performance_names) * 100
+
+print("Matching percentage:", round(matching_percentage, 2), "%")
+
+# Display examples of unmatched names
+print("\nExamples of unmatched names:")
+
+for name in unmatched_players[:20]:
+    print(name)
