@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# UnitedScout project settings
+.idea/
+.DS_Store
+
+# Original datasets
+data/raw/*
+!data/raw/.gitkeep
+
+#Processed datasets
+data/processed/*
+!data/processed/.gitkeep
