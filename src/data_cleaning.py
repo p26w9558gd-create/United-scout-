@@ -1,4 +1,5 @@
 import unicodedata
+import pandas as pd
 
 
 # Standardize player names
@@ -23,3 +24,22 @@ def clean_name(name):
             cleaned_name = cleaned_name + character
 
     return cleaned_name
+
+
+# Create a matching key using name and birth year
+def create_matching_key(name, birth_year):
+
+    # Check for missing information
+    if pd.isna(name) or pd.isna(birth_year):
+        return None
+
+    # Standardize the player name
+    cleaned_name = clean_name(name)
+
+    # Convert birth year to an integer
+    birth_year = int(birth_year)
+
+    # Combine name and birth year
+    matching_key = cleaned_name + "_" + str(birth_year)
+
+    return matching_key
