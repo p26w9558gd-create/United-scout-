@@ -102,3 +102,86 @@ print("\nAmbiguous matches:")
 
 for key in ambiguous_players:
     print(key)
+
+
+# Selecting relevant columns from the dataset with Top 5 Leagues
+performance_columns = [
+    # useful player information
+    "player",
+    "born",
+    "age",
+    "nation",
+    "team",
+    "league",
+    "season",
+    "pos",
+    "playing_time_min",
+
+    # Attacking Stats
+    "fb_gls",
+    "fb_ast",
+    "np_xg_p90",
+    "xa_p90",
+    "shots_p90",
+    "ss_successfulDribbles",
+
+    # Creative and passing stats
+    "key_passes_p90",
+    "ss_accurateCrosses",
+    "ss_accuratePassesPercentage",
+
+    # Defensive Stats
+    "ss_tackles",
+    "ss_interceptions",
+    "ss_aerialDuelsWonPercentage",
+    "ss_groundDuelsWonPercentage",
+
+    # Physical stats
+    "ss_topSpeed",
+
+    # Playing time
+    "ss_minutesPlayed"
+]
+
+# Selecting relevant columns from Tranfermarkt
+
+transfermarkt_columns = [
+    # Player id
+    "player_id",
+    "name",
+    "date_of_birth",
+
+    # Characteristics
+    "position",
+    "sub_position",
+    "foot",
+    "height_in_cm",
+    "current_club_name",
+
+    # Financial Informastion about the player
+    "market_value_in_eur",
+    "contract_expiration_date"
+
+]
+
+
+# Now cheching if there are missing values in the selected columns
+def check_missing_values(dataset, columns):
+    total_rows = len(dataset)
+    for column in columns:
+        missing_values = dataset[column].isna().sum()
+
+        missing_percentage = (
+            missing_values/total_rows * 100
+        )
+        print(column, "Missing: ", missing_values, "Percentage: ", round(missing_percentage,2), "%" )
+
+# Checking Top 5 Leagues
+print("\nMissing values in Top 5: ")
+check_missing_values(latest_season, performance_columns)
+
+# Checking Transfermarkt
+print("\nMissing values in Transfermarkt: ")
+check_missing_values(players, transfermarkt_columns)
+
+
