@@ -185,3 +185,193 @@ print("\nMissing values in Transfermarkt: ")
 check_missing_values(players, transfermarkt_columns)
 
 
+# Creating copies of the selected columns before trying to merge
+performance_data = latest_season[performance_columns].copy()
+transfermarkt_data = players[transfermarkt_columns].copy()
+
+# Creating matching keys for each of the performance rows
+
+performance_matching_keys = []
+
+for index, row in performance_data.iterrows():
+    key = create_matching_key(row["player"], row["born"])
+    performance_matching_keys.append(key)
+
+# Matching Keys as a new column
+performance_data["matching_key"]= performance_matching_keys
+
+
+# getting the exact birth year from Transfermarkt
+transfermarkt_data["birth_year"] = pd.to_datetime(
+    transfermarkt_data["date_of_birth"],
+    errors = "coerce"
+).dt.year
+
+# Matching keys for transfermarkt rows
+transfermarkt_matching_keys = []
+
+for index, row in transfermarkt_data.iterrows():
+    key = create_matching_key(
+        row["name"], row["birth_year"]
+    )
+    transfermarkt_matching_keys.append(key)
+
+# Matching keys as a new column
+transfermarkt_data["matching_key"] = transfermarkt_matching_keys
+
+# Display matching keys Top 5
+print("\nPerformance dataset matching keys: ")
+
+print(
+    performance_data[
+        ["player", "born", "matching_key"]
+    ].head(10)
+)
+
+# Display matching keys Transfermarkt
+print(
+    transfermarkt_data[
+        ["name", "birth_year", "matching_key"]
+    ].head(10)
+)
+
+# Display dataset dimensions
+print("\nPerformance dataset shape: ")
+print(performance_data.shape)
+
+print("\nTransfermarkt datset shape: ")
+print(transfermarkt_data.shape)
+
+
+# Keep only unique match performance rows
+matched_performance = performance_data [
+    performance_data["matching_key"].isin(matched_players)
+].copy()
+
+# Keep the only unique match Transfermarkt
+matched_transfermarkt = transfermarkt_data [
+    transfermarkt_data["matching_key"].isin(matched_players)
+].copy()
+
+# Printing the filtered dataset dimensions
+print("\nMatched performance dataset shape: ")
+print(matched_performance.shape)
+
+print("\nMatched Transfermarkt dataset shape: ")
+print(matched_transfermarkt.shape)
+
+# Merging the datasets
+combined_data = pd.merge(
+    matched_performance,
+    matched_transfermarkt,
+    on= "matching_key",
+    how = "inner", # only keep rows witch apears in both datasets
+    validate = "many_to_one" # checks if each key only apears once
+)
+
+print(
+    combined_data[
+        [
+            "player",
+            "name",
+            "team",
+            "current_club_name",
+            "age",
+            "pos",
+            "market_value_in_eur"
+        ]
+    ].head(15).to_string(index=False)
+)
+
+#Checking the test results
+# Checking the dupes in the dataset
+print("\nCombined dataset shape: ")
+print(combined_data.shape)
+
+# unique player ID
+print("\nUnique player id: ")
+print(combined_data["player_id"].nunique())
+
+# completely identical rows
+print("\nIdentical duplicated rows: ")
+print(combined_data.duplicated().sum())
+
+# Finding the players that has multiple rows
+duplicate_players = combined_data[
+    combined_data["player_id"].duplicated(keep=False)
+]
+
+# Rows belonging to the repeated player ID
+print("\nRows with repeated player IDs: ")
+print(len(duplicate_players))
+
+# counting players with multiple rows
+print("\nPlayers with multiple rows: ")
+print(duplicate_players["player_id"].nunique())
+
+# sorting by ID
+duplicate_players = duplicate_players.sort_values("player_id")
+
+print("\nExamples of players with multiple rows: ")
+
+print(duplicate_players[[
+    "player_id",
+    "player",
+    "team",
+    "league",
+    "playing_time_min",
+    "fb_gls",
+    "fb_ast"
+      ]
+      ].head(30).to_string(index=False))
+
+# Looks like the duplicated players are players who represented multiple club that season
+
+# Checking if the player IDs belong to different teams
+different_team_players = []
+same_team_players = []
+
+for player_id in duplicate_players["player_id"].unique():
+    player_rows = duplicate_players[
+        duplicate_players["player_id"]==player_id
+    ]
+    number_of_teams = player_rows["team"].nunique()
+
+    if number_of_teams > 1:
+        different_team_players.append(player_id)
+
+    else:
+        same_team_players.append(player_id)
+
+# Printing the results
+print("\nPlayers with different teams: ")
+print(len(different_team_players))
+
+print("\nPlayers with same team: ")
+print(len(same_team_players))
+
+# the results show that all players were playing for multiple teams, we choose to use the club with the most minutes
+
+# Sorting players by playing time
+sorted_data = combined_data.sort_values(
+    "playing_time_min",
+    ascending = False, # Most to least minutes
+    kind = "stable", # keeps the same order if same minutes
+)
+
+# Keeping the row with the most playing time for each player
+unique_players = sorted_data.drop_duplicates(
+    subset = "player_id", # using ID to identify dupes
+    keep = "first" #keeping the first row
+).copy()
+
+# Printing dataset dimesions
+print("\nUnique player IDs: ")
+print(unique_players["player_id"].nunique())
+
+print("\nRemaining repeated player IDs: ")
+print(unique_players["player_id"].duplicated().sum())
+
+# Printing how many rows removed
+print("\nRemoved Rows: ")
+print(len(combined_data)-len(unique_players))
