@@ -482,3 +482,135 @@ unique_players["multi_club"] = multi_club_flags
 print("\nPlayers with multiple teams during season:")
 print(unique_players["multi_club"].value_counts())
 
+# Creating a list for FBref statistics per 90 minutes
+goals_p90 = []
+assists_p90 = []
+
+# calculating goals and assists per 90 minutes
+for index, row in unique_players.iterrows():
+    goals = calculate_per_90(
+        row["fb_gls"],
+        row["playing_time_min"]
+    )
+
+    assists = calculate_per_90(
+        row["fb_ast"],
+        row["playing_time_min"]
+    )
+
+    goals_p90.append(goals)
+    assists_p90.append(assists)
+
+# Adding the calculated stats to the dataset
+unique_players["goals_p90"] = goals_p90
+unique_players["assists_p90"] = assists_p90
+
+# print calculated stats
+print("\nFBref statistics per 90 minutes:")
+print(unique_players[[
+    "player",
+    "playing_time_min",
+    "fb_gls",
+    "goals_p90",
+    "fb_ast",
+    "assists_p90"
+]].head(20).to_string(index=False))
+
+# Creating list for SofaScore stats per 90 minutes
+dribbles_p90 = []
+crosses_p90 = []
+tackles_p90 = []
+interceptions_p90 = []
+
+# Calculate SofaScore stats per 90 min
+for index, row in unique_players.iterrows():
+    # Handles the players with multiple teams
+    if row["multi_club"]:
+        dribbles_p90.append(None)
+        crosses_p90.append(None)
+        tackles_p90.append(None)
+        interceptions_p90.append(None)
+    else:
+        dribbles = calculate_per_90(
+            row["ss_successfulDribbles"],
+            row["ss_minutesPlayed"]
+        )
+
+        crosses = calculate_per_90(
+            row["ss_accurateCrosses"],
+            row["ss_minutesPlayed"]
+        )
+
+        tackles = calculate_per_90(
+            row["ss_tackles"],
+            row["ss_minutesPlayed"]
+        )
+
+        interceptions = calculate_per_90(
+            row["ss_interceptions"],
+            row["ss_minutesPlayed"]
+        )
+
+        dribbles_p90.append(dribbles)
+        crosses_p90.append(crosses)
+        tackles_p90.append(tackles)
+        interceptions_p90.append(interceptions)
+
+# Adding the calculated stats to the dataset
+unique_players["dribbles_p90"] = dribbles_p90
+unique_players["crosses_p90"] = crosses_p90
+unique_players["tackles_p90"] = tackles_p90
+unique_players["interceptions_p90"] = interceptions_p90
+
+# Printing the calculated stats
+print("\nSofaScore statistics per 90 minutes: ")
+
+print(unique_players[[
+    "player",
+    "multi_club",
+    "ss_minutesPlayed",
+    "dribbles_p90",
+    "crosses_p90",
+    "tackles_p90",
+    "interceptions_p90"
+]].head(20).to_string(index=False))
+
+# List of calculated performance stats
+p90_columns = [
+    "goals_p90",
+    "assists_p90",
+    "dribbles_p90",
+    "crosses_p90",
+    "tackles_p90",
+    "interceptions_p90"
+]
+
+# checking for missing value in calculated columns
+print("\nMissing values in P90 stats: ")
+
+check_missing_values(
+    unique_players,
+    p90_columns
+)
+
+# Selecting players with multiple teams
+multi_club_players = unique_players[
+    unique_players["multi_club"] == True
+]
+
+# Checking missing values for players
+print("\nP90 statistics for players with multiple teams: ")
+
+check_missing_values(
+    multi_club_players,
+    p90_columns
+)
+
+# Printing final dataset shape
+print("\nDataset shape after P90 calculations: ")
+print(unique_players.shape)
+
+print("\nNumber of unique players: ")
+print(unique_players["player_id"].nunique())
+
+

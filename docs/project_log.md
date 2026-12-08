@@ -118,3 +118,27 @@ The original position information from Top 5 Football will also be retained to p
 
 No additional position standardization was considered necessary for the initial version of the application.
 
+### Performance Normalization and Data Quality
+
+To improve the comparability of player performances, we implemented a reusable function called `calculate_per_90()`. The function converts performance statistics into values per 90 minutes and handles missing values, zero playing minutes and negative playing minutes.
+
+Nine unit tests were created to verify the functionality of the calculation function. All 20 unit tests in the project passed successfully.
+
+Before applying the function, we investigated playing minutes from FBref and SofaScore. We identified differences between the two data sources and therefore decided to use playing minutes from the same source as the corresponding performance statistic.
+
+We also investigated players who had represented multiple clubs during the season. The investigation revealed that identical SofaScore statistics appeared across different club records for the sampled players, making it difficult to determine which club or period the statistics represented.
+
+To reduce the risk of misleading player rankings, we introduced a Boolean column called `multi_club`. We decided to retain all 139 players with multiple club records but set their newly calculated SofaScore statistics to missing values.
+
+Six new performance columns were created:
+
+- `goals_p90`
+- `assists_p90`
+- `dribbles_p90`
+- `crosses_p90`
+- `tackles_p90`
+- `interceptions_p90`
+
+The resulting dataset contains 2,468 unique players and 43 columns. Goals and assists per 90 minutes have complete data coverage, while the four calculated SofaScore statistics have a data coverage of 93.27%.
+
+Missing or uncertain statistics were retained as missing values rather than replaced with zero, since zero would incorrectly suggest that the player had not
