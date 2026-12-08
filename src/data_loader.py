@@ -1,5 +1,6 @@
 import pandas as pd
 from src.data_cleaning import create_matching_key
+from src.data_cleaning import calculate_per_90
 
 
 # Load the two datasets
@@ -419,5 +420,65 @@ for main_position in main_positions:
     print(position_players["sub_position"].value_counts())
 
 
+# Investigate playing minutes from the different sources
+minutes_columns = [
+    "playing_time_min",
+    "ss_minutesPlayed"
+]
 
+for column in minutes_columns:
+    print("\nPlaying time column: ", column)
+
+    print("\nSummary statistics: ")
+    print(unique_players[column].describe())
+
+    print("\nMissing Values: ")
+    print(unique_players[column].isna().sum())
+
+    print("\nPlayers with 0 or negative Minutes: ")
+    print( (unique_players[column]<=0).sum() )
+
+# Comparing playing minutes from different sources
+print("\nComparison of playing minutes:")
+print(unique_players[[
+    "player",
+    "team",
+    "playing_time_min",
+    "ss_minutesPlayed"
+      ]].head(20).to_string(index = False) )
+
+# Also check in this dataset if players have multiple teams
+print("\nStatistics for players with multiple teams: ")
+
+comparison_columns = [
+    "player",
+    "team",
+    "playing_time_min",
+    "ss_minutesPlayed",
+    "ss_successfulDribbles",
+    "ss_accurateCrosses",
+    "ss_tackles",
+    "ss_interceptions"
+]
+
+print(duplicate_players[
+    comparison_columns
+      ].head(20).to_string(index=False))
+
+
+# Identify players with multiple teams during the season
+multi_club_flags = []
+
+for index, row in unique_players.iterrows():
+    if row["player_id"] in different_team_players:
+        multi_club_flags.append(True)
+    else:
+        multi_club_flags.append(False)
+
+# Adding the new column to the dataset
+unique_players["multi_club"] = multi_club_flags
+
+# Printing Results
+print("\nPlayers with multiple teams during season:")
+print(unique_players["multi_club"].value_counts())
 
