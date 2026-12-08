@@ -1,5 +1,6 @@
 import pandas as pd
 from src.data_cleaning import create_matching_key
+from src.data_cleaning import calculate_per_90
 
 
 # Load the two datasets
@@ -375,3 +376,109 @@ print(unique_players["player_id"].duplicated().sum())
 # Printing how many rows removed
 print("\nRemoved Rows: ")
 print(len(combined_data)-len(unique_players))
+
+
+
+# Checking for missing values in the combined dataset
+print("\nMissing values in the combined dataset: ")
+
+check_missing_values(unique_players, unique_players.columns)
+
+
+# Moving on to Positions
+
+# Checking the different position columns
+position_columns = [
+    "pos",
+    "position",
+    "sub_position"
+]
+
+#printing the unique position
+for column in position_columns:
+    print("\nPosition column: ", column)
+
+    print("\nUnique positions: ")
+    print(unique_players[column].unique())
+
+    print("\nNumber of players per position: ")
+    print(unique_players[column].value_counts())
+
+
+# checking the relationship between main and detailed position
+main_positions = unique_players["position"].unique()
+
+for main_position in main_positions:
+    # select players with main position
+    position_players = unique_players[unique_players["position"]==main_position]
+    # print the main position
+    print("\nMain position: ", main_position)
+    # print number of players
+    print("Number of players: ", len(position_players))
+    # print detailed positions
+    print("\nDetailed positions: ")
+    print(position_players["sub_position"].value_counts())
+
+
+# Investigate playing minutes from the different sources
+minutes_columns = [
+    "playing_time_min",
+    "ss_minutesPlayed"
+]
+
+for column in minutes_columns:
+    print("\nPlaying time column: ", column)
+
+    print("\nSummary statistics: ")
+    print(unique_players[column].describe())
+
+    print("\nMissing Values: ")
+    print(unique_players[column].isna().sum())
+
+    print("\nPlayers with 0 or negative Minutes: ")
+    print( (unique_players[column]<=0).sum() )
+
+# Comparing playing minutes from different sources
+print("\nComparison of playing minutes:")
+print(unique_players[[
+    "player",
+    "team",
+    "playing_time_min",
+    "ss_minutesPlayed"
+      ]].head(20).to_string(index = False) )
+
+# Also check in this dataset if players have multiple teams
+print("\nStatistics for players with multiple teams: ")
+
+comparison_columns = [
+    "player",
+    "team",
+    "playing_time_min",
+    "ss_minutesPlayed",
+    "ss_successfulDribbles",
+    "ss_accurateCrosses",
+    "ss_tackles",
+    "ss_interceptions"
+]
+
+print(duplicate_players[
+    comparison_columns
+      ].head(20).to_string(index=False))
+
+
+# Identify players with multiple teams during the season
+multi_club_flags = []
+
+for index, row in unique_players.iterrows():
+    if row["player_id"] in different_team_players:
+        multi_club_flags.append(True)
+    else:
+        multi_club_flags.append(False)
+
+# Adding the new column to the dataset
+unique_players["multi_club"] = multi_club_flags
+
+# Printing Results
+print("\nPlayers with multiple teams during season:")
+print(unique_players["multi_club"].value_counts())
+

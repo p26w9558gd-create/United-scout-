@@ -43,3 +43,18 @@ def create_matching_key(name, birth_year):
     matching_key = cleaned_name + "_" + str(birth_year)
 
     return matching_key
+
+
+# Calculating performance stats in order to get them to per 90 minutes (per match)
+def calculate_per_90(statistic, minutes):
+    # Checking for missing values
+    if pd.isna(statistic) or pd.isna(minutes):
+        return None
+
+    # checking for invalid playing time
+    if minutes <= 0:
+        return None
+
+    # Calculate the statistic per 90 minutes
+    per_90 = (statistic / minutes) * 90
+    return per_90
