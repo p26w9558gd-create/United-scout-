@@ -375,3 +375,49 @@ print(unique_players["player_id"].duplicated().sum())
 # Printing how many rows removed
 print("\nRemoved Rows: ")
 print(len(combined_data)-len(unique_players))
+
+
+
+# Checking for missing values in the combined dataset
+print("\nMissing values in the combined dataset: ")
+
+check_missing_values(unique_players, unique_players.columns)
+
+
+# Moving on to Positions
+
+# Checking the different position columns
+position_columns = [
+    "pos",
+    "position",
+    "sub_position"
+]
+
+#printing the unique position
+for column in position_columns:
+    print("\nPosition column: ", column)
+
+    print("\nUnique positions: ")
+    print(unique_players[column].unique())
+
+    print("\nNumber of players per position: ")
+    print(unique_players[column].value_counts())
+
+
+# checking the relationship between main and detailed position
+main_positions = unique_players["position"].unique()
+
+for main_position in main_positions:
+    # select players with main position
+    position_players = unique_players[unique_players["position"]==main_position]
+    # print the main position
+    print("\nMain position: ", main_position)
+    # print number of players
+    print("Number of players: ", len(position_players))
+    # print detailed positions
+    print("\nDetailed positions: ")
+    print(position_players["sub_position"].value_counts())
+
+
+
+

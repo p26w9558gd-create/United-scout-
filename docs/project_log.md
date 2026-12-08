@@ -72,3 +72,49 @@ The selected approach does not capture complete season statistics for players wh
 Aggregating performance statistics across multiple clubs could be implemented as a future backlog item.
 
 The original datasets remain unchanged.
+
+
+
+## Missing Value Analysis After Data Integration
+
+After merging the datasets and handling repeated player IDs, we investigated missing values in the combined dataset containing 2,468 unique player IDs.
+
+Key findings:
+
+- Market value: 103 missing values (4.17%).
+- Contract expiration date: 258 missing values (10.45%).
+- Preferred foot: 24 missing values (0.97%).
+- Height: 32 missing values (1.30%).
+- Selected Understat statistics: 117 missing values per column (4.74%).
+- Selected SofaScore statistics: 30 missing values per column (1.22%).
+- Top speed: 103 missing values (4.17%).
+- Age and position information: no missing values.
+
+### Design Decision
+
+We decided to retain all 2,468 player records and handle missing values during filtering, ranking and presentation.
+
+Players with missing market values will be excluded from budget-based searches. Players with missing performance statistics will be excluded from rankings that require those specific statistics.
+
+Missing values will not automatically be replaced with zero, as this could lead to misleading recruitment recommendations.
+
+## Player Position Analysis
+
+We investigated three position columns from the combined dataset:
+
+- `pos` from Top 5 Football.
+- `position` from Transfermarkt.
+- `sub_position` from Transfermarkt.
+
+The investigation identified four main position categories and thirteen detailed position categories in Transfermarkt.
+
+All detailed position categories were consistent with their corresponding main positions.
+
+### Design Decision
+
+We decided to use Transfermarkt's existing position categories for general and detailed position filtering in UnitedScout.
+
+The original position information from Top 5 Football will also be retained to preserve information about players who have played in multiple positions.
+
+No additional position standardization was considered necessary for the initial version of the application.
+
