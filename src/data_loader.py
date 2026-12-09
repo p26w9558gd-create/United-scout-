@@ -614,3 +614,29 @@ print("\nNumber of unique players: ")
 print(unique_players["player_id"].nunique())
 
 
+# Inspecting the data types in the combined dataset
+print("\nFinal dataset columns and data types: ")
+for column in unique_players.columns:
+    print(column, "| Data type: ", unique_players[column].dtype)
+
+# Exporting The Processed Dataset
+output_path = "data/processed/unitedscout_players.csv"
+unique_players.to_csv(output_path, index=False)
+
+print("\nDataset successfully exported to: ")
+print(output_path)
+
+#Now that the dataset is exported to the folder Processed!
+# Loading the exported dataset for verification
+exported_data = pd.read_csv(output_path)
+print("\nVerification of exported dataset: ")
+print("dataset shape: ", exported_data.shape)
+print("Unique players: ", exported_data["player_id"].nunique())
+print("Duplicated player IDs: ", exported_data["player_id"].duplicated().sum())
+print("Missing market values: ", exported_data["market_value_in_eur"].isna().sum())
+print("\nThe first five players: ")
+print(exported_data[
+          ["player",
+           "team",
+           "position",
+           "market_value_in_eur",]].head().to_string(index=False))

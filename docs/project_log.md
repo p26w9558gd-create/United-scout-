@@ -142,3 +142,29 @@ Six new performance columns were created:
 The resulting dataset contains 2,468 unique players and 43 columns. Goals and assists per 90 minutes have complete data coverage, while the four calculated SofaScore statistics have a data coverage of 93.27%.
 
 Missing or uncertain statistics were retained as missing values rather than replaced with zero, since zero would incorrectly suggest that the player had not
+
+
+
+### Dataset Export and Verification
+
+Before exporting the processed dataset, we investigated the data types of all 43 columns. The existing data types were considered suitable for the planned filtering and ranking functionality.
+
+We decided to retain the original column names to maintain traceability to the original data sources and avoid unnecessary complexity.
+
+The processed dataset was exported to `data/processed/unitedscout_players.csv` using the Pandas `to_csv()` method.
+
+To verify the export, we imported the generated CSV file and checked its dimensions, unique player IDs, duplicate player IDs and missing market values.
+
+The verification confirmed:
+
+- 2,468 rows and 43 columns.
+- 2,468 unique player IDs.
+- No duplicate player IDs.
+- 103 players with missing market values.
+- 2,365 players with available market values.
+
+The checked properties remained unchanged after the export.
+
+The original datasets remain unchanged. The processed dataset is excluded from Git through the `.gitignore` file, allowing each team member to generate the dataset locally using the same source files and Python code.
+
+
