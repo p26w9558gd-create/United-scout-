@@ -199,3 +199,23 @@ No existing data processing rules or calculations were intentionally changed.
 The verification confirmed that the refactoring improved the structure of the code without changing the resulting dataset.
 
 Further unit tests will be developed to verify the individual functions within the data processing pipeline.
+
+
+
+## Unit Testing of Dataset Preparation
+
+Four unit tests were developed using small synthetic datasets to verify the functionality of the prepare_dataset() function.
+
+The tests verified:
+
+- Correct filtering of the 2025/2026 season.
+- Correct extraction of birth years.
+- Handling of invalid birth dates.
+- Handling of missing birth dates.
+
+Synthetic datasets were used to ensure that the expected results were known before executing the tests.
+
+All four new unit tests passed, and all 24 existing and new unit tests passed when executed together.
+
+No changes to the data processing functionality were necessary.
+
