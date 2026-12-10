@@ -168,3 +168,54 @@ The checked properties remained unchanged after the export.
 The original datasets remain unchanged. The processed dataset is excluded from Git through the `.gitignore` file, allowing each team member to generate the dataset locally using the same source files and Python code.
 
 
+## Refactoring and Verification of the Data Processing Pipeline
+
+The data processing code was refactored into separate functions, with each function responsible for a specific part of the data processing pipeline.
+
+Following feedback from the lecturer, a main() function was implemented to organize the execution of the different functions in the correct order.
+
+The `if __name__ == "__main__":` statement was added to allow individual functions to be imported without automatically executing the entire data processing pipeline.
+
+The purpose of the refactoring was to improve:
+
+- Code readability and organization.
+- Separation of responsibilities.
+- Maintainability.
+- Reusability of individual functions.
+- Testability.
+
+No existing data processing rules or calculations were intentionally changed.
+
+### Verification results
+
+- The complete data processing pipeline executed successfully.
+- The exported dataset still contained 2,468 unique players and 43 columns.
+- No duplicated player IDs were found.
+- The matching percentage remained unchanged at 91.82%.
+- The exported CSV files before and after refactoring were compared using the cmp command and confirmed to be identical.
+- Individual functions were successfully imported without executing the entire pipeline.
+- All 20 existing unit tests passed.
+
+The verification confirmed that the refactoring improved the structure of the code without changing the resulting dataset.
+
+Further unit tests will be developed to verify the individual functions within the data processing pipeline.
+
+
+
+## Unit Testing of Dataset Preparation
+
+Four unit tests were developed using small synthetic datasets to verify the functionality of the prepare_dataset() function.
+
+The tests verified:
+
+- Correct filtering of the 2025/2026 season.
+- Correct extraction of birth years.
+- Handling of invalid birth dates.
+- Handling of missing birth dates.
+
+Synthetic datasets were used to ensure that the expected results were known before executing the tests.
+
+All four new unit tests passed, and all 24 existing and new unit tests passed when executed together.
+
+No changes to the data processing functionality were necessary.
+
