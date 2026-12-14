@@ -209,3 +209,4 @@ def rank_players(players):
         ascending=False
     )
     return ranked_players
+
