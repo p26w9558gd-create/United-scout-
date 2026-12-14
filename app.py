@@ -1,6 +1,11 @@
 import streamlit as st
 from src.data_loader import load_players
-from src.scouting import filter_players
+from src.scouting import (
+    filter_players,
+    tactical_weights,
+    calculate_suitability_score,
+    rank_players
+)
 
 # Reset all filters
 def reset_filters():
@@ -194,9 +199,23 @@ def main():
        on_click=reset_filters
    )
 
+   # Check if tactical ranking is available
+   ranking_available = selected_profile in tactical_weights
+
+   # Calculate suitability scores before applying filters
+   if ranking_available:
+       players_for_filtering = calculate_suitability_score(
+           players,
+           selected_profile,
+           selected_sub_position
+       )
+   else:
+       players_for_filtering = players
+
+
     # Filter players based on selected recruitment preferences
    filtered_players = filter_players(
-       players = players,
+       players = players_for_filtering,
        budget = budget_eur,
        position = selected_position,
        sub_position = selected_sub_position,
@@ -204,6 +223,10 @@ def main():
        max_age = max_age,
        leagues = selected_leagues
    )
+
+   # Rank players if tactical ranking is available
+   if ranking_available:
+       filtered_players = rank_players(filtered_players)
 
    # Creating 3 columns for key metrics
    column1, column2, column3 = st.columns(3)
@@ -223,8 +246,18 @@ def main():
        "playing_time_min"
    ]
 
+   # Include suitability score when ranking is available
+   if ranking_available:
+       display_columns.insert(0, "suitability_score")
+
    # Creating the results table
    display_players = filtered_players[display_columns].copy()
+
+    # Adding ranking numbers when tactical ranking
+   if ranking_available:
+       display_players.insert(
+           0, "Rank", range(1, len(display_players) + 1)
+       )
 
    # Renaming the columns in order for better presentation
    display_players = display_players.rename(columns={
@@ -235,6 +268,7 @@ def main():
        "sub_position": "Position",
        "market_value_in_eur": "Market value (€)",
        "playing_time_min": "Minutes Played",
+       "suitability_score": "Suitability score"
    })
 
 
@@ -253,6 +287,10 @@ def main():
            "Market value (€)": st.column_config.NumberColumn(
                "Market value (€)",
                format = "compact"
+           ),
+           "Suitability score": st.column_config.NumberColumn(
+               "Suitability score",
+               format = "%.2f"
            )
        }
    )
