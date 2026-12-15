@@ -1,4 +1,4 @@
-## 4 desember
+
 After correcting the cleaning function the % went from 86,79% to 92,48% match.
 202 player names -> still unmatched across the datasets. (naming conventions, alternative names)
 next -> use the standardized names and maybe birth yeat in order to improve reliability.
