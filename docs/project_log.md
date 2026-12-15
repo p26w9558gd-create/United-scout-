@@ -1,4 +1,14 @@
+# UnitedScout - Project Development Log
 
+## Purpose and Scope
+This log documents some selected stages of the UnitedScout development process, including technical investigations, design decisions, data quality assessment, testing and reflections.
+
+The log was maintained periodically and does not represent a complete chronological record of all the processes and activities. All the changes are documented through GitHub commits and pull request history. 
+
+The purpose of this log is to preserve important findings, decisions and lessons learned during the development and provide additional supporting material for the final project.
+
+
+### The start of the log
 After correcting the cleaning function the % went from 86,79% to 92,48% match.
 202 player names -> still unmatched across the datasets. (naming conventions, alternative names)
 next -> use the standardized names and maybe birth yeat in order to improve reliability.
@@ -219,3 +229,42 @@ All four new unit tests passed, and all 24 existing and new unit tests passed wh
 
 No changes to the data processing functionality were necessary.
 
+
+## Development Summary
+Following the completion of the data processing pipeline, the remaining development activities focused on implementing the core recruitment functionality and user interface.
+
+The following functionality was implemented:
+- Interactive web application through Streamlit
+- Budget, position, sub-position, age, league filters
+- dynamic selection of tactical profiles
+- 15 tactical profiles
+- weighted suitability score
+- Min and Max normalization 
+- Minimum playing minutes requirements for tactical profile
+- exclution of multi club players and missing stats
+- Automatic ranking 
+- Reset button
+
+### Final testing and verification
+Integration test was developed in order to verify the functionality of the 15 tactical profiles. The test included verification of the statistical weights, scoring range, ranking order, data quality, budget filter, and score consistency. 
+All the 25 automated tests passed successfully before the final merge.
+
+### Project Backlog, Scope and future Development
+We focused on developing a functional web application that fulfilled our user stories. Based on the time available on our project we added a few ideas for our application to our project backlog for future development of our project.
+
+- Player comparison: Allows users to compare selected candidates 
+- Detailed player profiles: More detailed player information and performance statistics.
+- Validation of the tactical weights?: maybe get verification from a recruitment specialist for our weights for tactical profiles.
+- Improve Multi Club data handling: Include and combine data across multiple clubs.
+- Goalkeeper ranking: Introduce goalkeeper specific statistics and tactical profiles
+  - Improving player matching: Improve matching coverage without compromising the reliability of the data
+  - League strenght adjustments: Account for differences in the competitive levels between the different leagues.
+  - Automated data updates?
+  
+The project backlog can be reviewed and updated based on user feedback, business requirements and available development resources.
+
+
+### Documentation
+User Manual was added to the README file in order to provide instruction for installation, data preperation, application execution, recruitment filtering and automated testing. 
+
+The final project report provides a consolidated description of the business problem, user stories, development process, design decisions, verification, validation and lession learned. 
