@@ -257,10 +257,11 @@ We focused on developing a functional web application that fulfilled our user st
 - Validation of the tactical weights?: maybe get verification from a recruitment specialist for our weights for tactical profiles.
 - Improve Multi Club data handling: Include and combine data across multiple clubs.
 - Goalkeeper ranking: Introduce goalkeeper specific statistics and tactical profiles
-  - Improving player matching: Improve matching coverage without compromising the reliability of the data
-  - League strenght adjustments: Account for differences in the competitive levels between the different leagues.
-  - Automated data updates?
+- Improving player matching: Improve matching coverage without compromising the reliability of the data
+- League strenght adjustments: Account for differences in the competitive levels between the different leagues.
+- Automated data updates?
   
+
 The project backlog can be reviewed and updated based on user feedback, business requirements and available development resources.
 
 
