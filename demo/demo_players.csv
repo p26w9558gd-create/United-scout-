@@ -1,0 +1,15 @@
+player,born,age,nation,team,league,season,pos,playing_time_min,fb_gls,fb_ast,np_xg_p90,xa_p90,shots_p90,ss_successfulDribbles,key_passes_p90,ss_accurateCrosses,ss_accuratePassesPercentage,ss_tackles,ss_interceptions,ss_aerialDuelsWonPercentage,ss_groundDuelsWonPercentage,ss_topSpeed,ss_minutesPlayed,matching_key,player_id,name,date_of_birth,position,sub_position,foot,height_in_cm,current_club_name,market_value_in_eur,contract_expiration_date,birth_year,multi_club,goals_p90,assists_p90,dribbles_p90,crosses_p90,tackles_p90,interceptions_p90
+Oliver Smith,2004,22,,Northbridge FC,ENG-Premier League,2526,,2400,,,,0.35,,,,,85.0,,,50.0,55.0,,,,1,Oliver Smith,,Defender,Left-Back,,,Northbridge FC,15000000,,2004,False,,,2.8,3.5,1.2,0.8
+Lucas Martin,2001,25,,Westfield United,ESP-La Liga,2526,,2100,,,,0.25,,,,,82.0,,,55.0,60.0,,,,2,Lucas Martin,,Defender,Left-Back,,,Westfield United,25000000,,2001,False,,,2.2,2.8,1.8,1.2
+Noah Jensen,2006,20,,Eastwood City,ITA-Serie A,2526,,1800,,,,0.2,,,,,80.0,,,58.0,62.0,,,,3,Noah Jensen,,Defender,Left-Back,,,Eastwood City,8000000,,2006,False,,,2.0,2.5,2.0,1.5
+Hugo Silva,1998,28,,Northbridge FC,ENG-Premier League,2526,,2700,,,,0.05,,,,,78.0,,,75.0,80.0,,,,4,Hugo Silva,,Defender,Left-Back,,,Northbridge FC,35000000,,1998,False,,,0.5,0.8,4.0,3.0
+Daniel Rossi,2005,21,,Westfield United,ESP-La Liga,2526,,450,,,,0.4,,,,,90.0,,,60.0,65.0,,,,5,Daniel Rossi,,Defender,Left-Back,,,Westfield United,5000000,,2005,False,,,3.5,4.0,2.0,1.5
+Oscar Berg,2003,23,,Eastwood City,ITA-Serie A,2526,,2000,,,,0.15,,,,,81.0,,,65.0,68.0,,,,6,Oscar Berg,,Defender,Left-Back,,,Eastwood City,20000000,,2003,False,,,1.5,2.0,2.5,2.0
+Alex Wilson,2003,23,,Northbridge FC,ENG-Premier League,2526,,2500,,,0.5,,3.2,,,,,,,60.0,,,,,7,Alex Wilson,,Attack,Centre-Forward,,,Northbridge FC,18000000,,2003,False,0.55,,,,,
+Leo Garcia,1999,27,,Westfield United,ESP-La Liga,2526,,2800,,,0.75,,4.5,,,,,,,75.0,,,,,8,Leo Garcia,,Attack,Centre-Forward,,,Westfield United,40000000,,1999,False,0.85,,,,,
+Emil Hansen,2007,19,,Eastwood City,ITA-Serie A,2526,,1600,,,0.4,,2.8,,,,,,,45.0,,,,,9,Emil Hansen,,Attack,Centre-Forward,,,Eastwood City,10000000,,2007,False,0.35,,,,,
+Adam Brown,2002,24,,Northbridge FC,ENG-Premier League,2526,,2200,,,,,,,,,,,,,,,,,10,Adam Brown,,Midfield,Central Midfield,,,Northbridge FC,12000000,,2002,False,,,,,,
+William Davis,1997,29,,Westfield United,ESP-La Liga,2526,,2600,,,,,,,,,,,,,,,,,11,William Davis,,Midfield,Central Midfield,,,Westfield United,35000000,,1997,False,,,,,,
+Benjamin Olsen,2005,21,,Eastwood City,ITA-Serie A,2526,,1900,,,,,,,,,,,,,,,,,12,Benjamin Olsen,,Midfield,Central Midfield,,,Eastwood City,9000000,,2005,False,,,,,,
+Oscar Miller,2000,26,,Northbridge FC,ENG-Premier League,2526,,3000,,,,,,,,,,,,,,,,,13,Oscar Miller,,Goalkeeper,Goalkeeper,,,Northbridge FC,7000000,,2000,False,,,,,,
+James Taylor,1996,30,,Westfield United,ESP-La Liga,2526,,2900,,,,,,,,,,,,,,,,,14,James Taylor,,Goalkeeper,Goalkeeper,,,Westfield United,15000000,,1996,False,,,,,,
